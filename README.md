@@ -1,7 +1,5 @@
 # Football Vision Analyzer
 
-[![Tracking tests](https://github.com/KristofersSondors/football-vision-analyzer/actions/workflows/tracking.yml/badge.svg)](https://github.com/KristofersSondors/football-vision-analyzer/actions/workflows/tracking.yml)
-
 Can a tracker follow the same footballer through a crowded penalty area while the camera pans and zooms? This Python research project studies that problem using single-camera video. It combines RF-DETR detection, camera motion estimation, visual re-identification and trajectory matching. It also includes local tools for reviewing annotations, training runs and pitch replays.
 
 ![Synthetic sequence showing ID 42 corrected to ID 9 at frame 7](examples/identity.svg)
@@ -13,10 +11,12 @@ Use Python 3.12 in a virtual environment. From the repository root, run
 ```bash
 python -m pip install -e ".[dev]"
 python examples/identity_demo.py
-python -m pytest -q tests/test_temporary_identity.py
+python scripts/check_tracking.py
 ```
 
 The [demo](examples/identity_demo.py) feeds synthetic observations into the [actual repair algorithm](src/football_vision/tracking/temporary_identity.py). It runs twice. With matching visual features, the tracker restores ID 9. With different features at the same position, it keeps ID 42. The boxes stay fixed in both runs. No GPU, footage or weights are needed.
+
+The [tracking checks](scripts/check_tracking.py) run the demo, 39 CPU tests and the benchmark summary. These passed locally in a clean Python 3.12 environment. The initial [hosted workflow](.github/workflows/tracking.yml) was blocked before a runner started.
 
 ## How the tracker works
 
