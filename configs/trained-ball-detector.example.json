@@ -1,0 +1,43 @@
+{
+  "output_root": "outputs/jobs",
+  "detector": {
+    "backend": "rfdetr",
+    "model_size": "small",
+    "threshold": 0.2,
+    "class_map": {
+      "1": "player"
+    },
+    "class_thresholds": {
+      "1": 0.2
+    }
+  },
+  "ball_detector": {
+    "backend": "rfdetr",
+    "model_size": "small",
+    "checkpoint_path": "models/checkpoints/rfdetr-small-football-ball-v3-dev-896/checkpoint_final_epoch_9.pth",
+    "expected_class_names": [
+      "ball"
+    ],
+    "inference_resolution": 896,
+    "threshold": 0.74,
+    "nms_iou_threshold": 0.3,
+    "class_map": {
+      "0": "ball"
+    },
+    "class_thresholds": {
+      "0": 0.74
+    }
+  },
+  "processing": {
+    "every_n_frames": 1,
+    "max_frames": 250
+  },
+  "ball_tracking": {
+    "enabled": true,
+    "label": "ball",
+    "minimum_confidence": 0.74,
+    "high_confidence_start": 0.74,
+    "nms_iou_threshold": 0.3,
+    "foot_zone_reacquisition_minimum_confidence": 0.74
+  }
+}

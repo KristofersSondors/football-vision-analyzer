@@ -1,0 +1,20 @@
+{
+  "model": "small",
+  "dataset_dir": "data/processed/football-roles-v1",
+  "output_dir": "models/checkpoints/rfdetr-small-football-roles-v1",
+  "device": "cuda",
+  "resolution": 512,
+  "epochs": 60,
+  "batch_size": 2,
+  "grad_accum_steps": 8,
+  "lr": 0.0001,
+  "lr_encoder": 0.00015,
+  "early_stopping": true,
+  "early_stopping_patience": 10,
+  "checkpoint_interval": 5,
+  "class_names": [
+    "outfield_player",
+    "goalkeeper",
+    "referee"
+  ]
+}

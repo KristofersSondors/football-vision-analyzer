@@ -1,0 +1,37 @@
+{
+  "output_root": "outputs/partial-offline-research-jobs",
+  "ball_detector": {
+    "backend": "rfdetr", "model_size": "small",
+    "checkpoint_path": "models/checkpoints/dashboard-20261026-145306-e4762e/checkpoint_best_total.pth",
+    "expected_class_names": ["ball"], "inference_resolution": 896,
+    "threshold": 0.5, "class_map": {"0": "ball"}, "class_thresholds": {"0": 0.5},
+    "nms_iou_threshold": 0.3
+  },
+  "corroborated_detail": {
+    "enabled": true,
+    "primary_sha256": "3455d71864a3319c1ef3636694877df6ac33008983a0505fd7d3e3422631a2c0",
+    "detail_checkpoint_path": "models/checkpoints/dashboard-20261021-213143-5a6983/checkpoint_best_total.pth",
+    "detail_checkpoint_sha256": "091da992f0ce2e4271148a53cd1f96e08bb8bbce48954f42d15c5bb3047d6b69",
+    "witness_checkpoint_path": "models/checkpoints/rfdetr-small-hf-clip-group-v1/checkpoint_best_total.pth",
+    "witness_checkpoint_sha256": "d7f45c5aa1b4a32098eb7a24f7318369bdf71f512ff054d7af30bcb272fc4ac0",
+    "head_path": "models/checkpoints/ball-paint-verifier-research-v2/linear-head.pt",
+    "head_sha256": "7067c88fff53d72550721f1582b5fe277f289afc0a2e27dd53b81e2ea1361a54",
+    "backbone_path": "models/pretrained/resnet18-f37072fd.pth",
+    "backbone_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "partial_contact_enabled": true, "partial_contact_jpeg_normalization": true,
+    "partial_contact_offline_confirmation": true,
+    "partial_contact_head_path": "outputs/training-experiments/partial-verifier-20261026-v1/context_balanced.pt",
+    "partial_contact_head_sha256": "d50859cf404dfd0adfa80463c37e73277a4c89d6bd4e7dba6537d1a76fa6173e",
+    "partial_contact_witness_path": "outputs/training-experiments/contact-focus-20261026-v1/epoch-2.pth",
+    "partial_contact_witness_sha256": "ad1ad11e41db184dd300fc687b83cd5289ed477b62fadc3049dc5b31bd67fd0a"
+  },
+  "ball_tracking": {
+    "enabled": true, "minimum_confidence": 0.5, "high_confidence_start": 0.74,
+    "foot_zone_reacquisition_minimum_confidence": 0.74, "require_on_field_start": true
+  },
+  "field_filter": {
+    "enabled": true, "strategy": "automatic", "include_uncertain": true,
+    "near_touchline_ball_gate_enabled": true
+  },
+  "processing": {"save_raw_detections": true}
+}

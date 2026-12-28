@@ -1,0 +1,13 @@
+{
+  "ball_detector": {
+    "backend": "rfdetr",
+    "model_size": "small",
+    "checkpoint_path": "models/checkpoints/rfdetr-small-football-ball-v3-dev-896/checkpoint_final_epoch_9.pth",
+    "expected_class_names": ["ball"],
+    "inference_resolution": 1280,
+    "threshold": 0.74,
+    "nms_iou_threshold": 0.3,
+    "class_map": {"0": "ball"},
+    "class_thresholds": {"0": 0.74}
+  }
+}

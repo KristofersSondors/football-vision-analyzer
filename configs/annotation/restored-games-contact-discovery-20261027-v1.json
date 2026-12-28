@@ -1,0 +1,39 @@
+{
+  "description": "Explicit visual triage of all180 full-game discovery frames. These are contact-sequence candidates, not approved labels.",
+  "training_admitted": false,
+  "choices": [
+    {"discovery_id": 22, "proposal": 1, "reason": "keeper holding ball against gloves/body"},
+    {"discovery_id": 24, "proposal": 1, "reason": "close foot-contact sequence"},
+    {"discovery_id": 26, "proposal": 1, "reason": "foot crossing the upper ball edge"},
+    {"discovery_id": 28, "proposal": 1, "reason": "ball near overlapping defender legs"},
+    {"discovery_id": 32, "proposal": 1, "reason": "ball touching boot between legs"},
+    {"discovery_id": 42, "proposal": 1, "reason": "close ball/body/arm overlap beside fallen player"},
+    {"discovery_id": 44, "proposal": 1, "reason": "ball close against ankle and boot"},
+    {"discovery_id": 50, "proposal": 1, "reason": "partial ball behind green player hip"},
+    {"discovery_id": 64, "proposal": 1, "reason": "ball between tackling legs"},
+    {"discovery_id": 74, "proposal": 1, "reason": "ball overlapping running green player"},
+    {"discovery_id": 81, "proposal": 1, "reason": "foot-control ball with nearby boot confuser"},
+    {"discovery_id": 82, "proposal": 1, "reason": "white player's boot close to ball"},
+    {"discovery_id": 86, "proposal": 1, "reason": "clear goalkeeper-glove occlusion"},
+    {"discovery_id": 88, "proposal": 1, "reason": "ball behind white player's arm/body"},
+    {"discovery_id": 112, "proposal": 2, "reason": "possible ball behind player head; temporal identity needs confirmation"},
+    {"discovery_id": 155, "proposal": 1, "reason": "possible ball near head/body; temporal identity needs confirmation"},
+    {"discovery_id": 157, "proposal": 1, "reason": "ball close behind green player thigh"},
+    {"discovery_id": 164, "proposal": 1, "reason": "ball against boot at dribble contact"},
+    {"discovery_id": 167, "proposal": 1, "reason": "ball behind white player boot"},
+    {"discovery_id": 172, "proposal": 1, "reason": "possible keeper-held ball near gloves; verify against boot"}
+  ],
+  "hard_negative_candidates": [
+    {"discovery_id": 13, "proposal": 1},
+    {"discovery_id": 65, "proposal": 1},
+    {"discovery_id": 71, "proposal": 2},
+    {"discovery_id": 81, "proposal": 2},
+    {"discovery_id": 85, "proposal": 2},
+    {"discovery_id": 91, "proposal": 2},
+    {"discovery_id": 112, "proposal": 1},
+    {"discovery_id": 120, "proposal": 1},
+    {"discovery_id": 125, "proposal": 2},
+    {"discovery_id": 159, "proposal": 1}
+  ],
+  "limits": "First-half/half-time repeated highlights, pregame, halftime warm-ups and postmatch scenes were excluded from active-ball discovery. No unobserved frame is declared hidden or outside picture by default. Far-apart timestamps are not independent events if a replay repeats the same action."
+}

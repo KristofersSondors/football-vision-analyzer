@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "source_match_id": "soccertrack-117092",
+  "source_sha256": "a6e2d315b64a65bd659f3fd09c968bbc73563d122e6a9946c23175912d95ad44",
+  "segments": [
+    {
+      "id": "real-ball-to-boot-failure",
+      "start_seconds": 3.2,
+      "end_seconds": 10.0,
+      "interval_seconds": 0.04,
+      "reason": "Frame-by-frame real match-ball correction before and during the observed boot association failure; training only, no inferred missing-ball labels."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "task": "ball",
+  "model": "small",
+  "dataset_dir": "data/processed/football-ball-partial-identity-approved-v1",
+  "split_registry": "data/annotations/partial-identity-approved-v1/training-splits.json",
+  "output_dir": "models/checkpoints/rfdetr-small-partial-identity-approved-v1",
+  "initial_checkpoint": "models/checkpoints/dashboard-20261021-213143-5a6983/checkpoint_best_total.pth",
+  "initial_checkpoint_sha256": "091da992f0ce2e4271148a53cd1f96e08bb8bbce48954f42d15c5bb3047d6b69",
+  "experiment": {
+    "name": "partial-identity-approved-v1",
+    "hypothesis": "Nine human-reviewed partial-contact positives improve detection without sacrificing fixed validation performance.",
+    "data_policy": "Existing 2417 training images plus 9 approved partial frames. Seven multi-ball images retained separately for identity only. Research-only data restrictions unchanged.",
+    "evaluation_policy": "Keep Chelsea validation unchanged and Watford test locked; compare fixed thresholds against the exact starting checkpoint. No automatic promotion. Nine extra images may have little measurable effect.",
+    "budget": "One conservative local-GPU epoch, full dataset, no cloud charges or uploads.",
+    "noncommercial_research_only": true
+  },
+  "device": "cuda",
+  "resolution": 896,
+  "model_init": {
+    "gradient_checkpointing": true
+  },
+  "epochs": 1,
+  "batch_size": 1,
+  "grad_accum_steps": 8,
+  "num_workers": 0,
+  "lr": 2e-06,
+  "lr_encoder": 2e-07,
+  "multi_scale": false,
+  "expanded_scales": false,
+  "scale_jitter": false,
+  "use_ema": false,
+  "tensorboard": false,
+  "wandb": false,
+  "mlflow": false,
+  "clearml": false,
+  "fp16_eval": true,
+  "seed": 42,
+  "run_test": false,
+  "early_stopping": true,
+  "early_stopping_patience": 2,
+  "early_stopping_min_delta": 0.001,
+  "early_stopping_use_ema": false,
+  "checkpoint_interval": 1,
+  "class_names": [
+    "ball"
+  ]
+}

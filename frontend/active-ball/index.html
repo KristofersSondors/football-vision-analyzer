@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Active ball | Football Vision Analyzer</title><link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script></head>
+<body>
+<header><div><p class="eyebrow">Football Vision Analyzer · tracking controls</p><h1>Follow the match ball.</h1></div>
+<div class="header-actions"><span id="saved">Loading…</span><button id="reload">Reload saved controls</button><button id="export">Save guided result</button></div></header>
+<div id="message" role="status" aria-live="polite">Opening your tracking clip…</div>
+<main>
+<aside aria-label="Difficult moments"><div class="queue-heading"><h2>Needs a look</h2><span id="progress"></span></div>
+<p>Short sequences with missing or recovered balls. Reviewing these does not edit training labels.</p>
+<label class="filter"><input id="pendingOnly" type="checkbox" checked> Only unreviewed moments</label>
+<div id="queue"></div><p id="queueEmpty" hidden>No unreviewed moments. You can still inspect any frame using the timeline.</p></aside>
+<section class="workspace" aria-label="Active ball selection">
+<div class="framebar"><span id="frameLabel">Source frame —</span><strong id="trackStatus">Select the active ball to begin</strong></div>
+<div class="picture"><canvas id="frame" tabindex="0" aria-label="Source frame: click the active ball or drag a tight box around it"></canvas></div>
+<div class="transport"><button id="backSecond" title="Previous second">−1 s</button><button id="previous" title="Previous frame (left arrow)">← Frame</button><button id="play">Play context · 8 fps</button><button id="next" title="Next frame (right arrow)">Frame →</button><button id="nextSecond">+1 s</button><output id="time"></output></div>
+<label class="timeline">Source timeline <input id="timeline" type="range" min="0" max="0" value="0"></label>
+<div class="selection-panel"><div><h2>Which ball is in play?</h2><p id="help">Click its centre, or drag a tight box. Click “Use this ball” to save. A spare ball is not the target.</p>
+<label>Click-box size <input id="boxSize" type="number" min="2" max="100" value="14"> source pixels</label></div>
+<div class="selection-actions"><button id="select" class="primary" disabled>Use this ball</button><button id="clear" disabled>Cancel draft</button><button id="lost">Mark ball lost</button><button id="remove" disabled>Remove control at this frame</button></div></div>
+<div class="review-panel"><div><span class="eyebrow">Selected review moment</span><p id="moment">Choose a moment from the queue, or inspect the timeline.</p></div><div class="review-actions"><button id="okay" disabled>Looks okay</button><button id="needsLabel" disabled>Needs a corrected label</button><button id="uncertain" disabled>Can't tell</button></div></div>
+<footer><span><i class="dot candidate"></i> Saved candidate</span><span><i class="dot active"></i> Guided target</span><span><i class="dot draft"></i> Unsaved selection</span><p id="previewNote"></p><p id="controlsPath"></p></footer>
+</section></main>
+</body></html>

@@ -1,0 +1,34 @@
+{
+  "output_root": "outputs/motion-detail-research-jobs",
+  "ball_detector": {
+    "backend": "rfdetr",
+    "model_size": "small",
+    "checkpoint_path": "models/checkpoints/dashboard-20261021-213143-5a6983/checkpoint_best_total.pth",
+    "expected_class_names": ["ball"],
+    "inference_resolution": 896,
+    "threshold": 0.5,
+    "class_map": {"0": "ball"},
+    "class_thresholds": {"0": 0.5},
+    "nms_iou_threshold": 0.3
+  },
+  "motion_detail": {
+    "enabled": true,
+    "checkpoint_sha256": "091da992f0ce2e4271148a53cd1f96e08bb8bbce48954f42d15c5bb3047d6b69",
+    "head_path": "models/checkpoints/ball-paint-verifier-research-v2/linear-head.pt",
+    "head_sha256": "7067c88fff53d72550721f1582b5fe277f289afc0a2e27dd53b81e2ea1361a54",
+    "backbone_path": "models/pretrained/resnet18-f37072fd.pth",
+    "backbone_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+  },
+  "ball_tracking": {
+    "enabled": true,
+    "minimum_confidence": 0.5,
+    "high_confidence_start": 0.74,
+    "foot_zone_reacquisition_minimum_confidence": 0.74
+  },
+  "field_filter": {
+    "enabled": true,
+    "strategy": "automatic",
+    "include_uncertain": true,
+    "near_touchline_ball_gate_enabled": true
+  }
+}

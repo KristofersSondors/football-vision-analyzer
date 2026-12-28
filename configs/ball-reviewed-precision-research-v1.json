@@ -1,0 +1,21 @@
+{
+  "output_root": "outputs/reviewed-precision-research-jobs",
+  "ball_detector": {
+    "backend": "rfdetr",
+    "model_size": "small",
+    "checkpoint_path": "models/checkpoints/dashboard-20261026-145306-e4762e/checkpoint_best_total.pth",
+    "expected_class_names": ["ball"],
+    "inference_resolution": 896,
+    "threshold": 0.5,
+    "class_map": {"0": "ball"},
+    "class_thresholds": {"0": 0.5},
+    "nms_iou_threshold": 0.3
+  },
+  "ball_tracking": {
+    "enabled": true,
+    "minimum_confidence": 0.5,
+    "high_confidence_start": 0.74,
+    "foot_zone_reacquisition_minimum_confidence": 0.74
+  },
+  "processing": {"every_n_frames": 1, "save_raw_detections": true}
+}

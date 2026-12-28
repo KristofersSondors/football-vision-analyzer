@@ -1,0 +1,46 @@
+{
+  "task": "ball",
+  "model": "small",
+  "dataset_dir": "data/processed/football-ball-partial-contact-100-experiment-v1",
+  "split_registry": "data/annotations/partial-contact-100-experiment-v1/training-splits.json",
+  "output_dir": "models/checkpoints/rfdetr-small-partial-contact-100-experiment-v1",
+  "initial_checkpoint": "models/checkpoints/rfdetr-small-contact-v1/checkpoint_best_total.pth",
+  "initial_checkpoint_sha256": "0295f9ff5b46ceb49863a5e5ab647667538eb0478c7bafbce1ec0d53a1adaa2a",
+  "experiment": {
+    "name": "partial-contact-100-experiment-v1",
+    "hypothesis": "Corrected amateur contact frames improve partial-ball recall without adding false detections.",
+    "data_policy": "100 frames from 20 near-adjacent moments, mostly accepted propagated boxes. Critical observed misplacements corrected; weak-label warnings retained. Train only; no automatic model promotion.",
+    "evaluation_policy": "Use unchanged Chelsea validation at fixed operating point against incumbent contact-v1. Keep Watford test locked. Reject on regression.",
+    "budget": "One conservative local-GPU epoch; no cloud compute or uploads."
+  },
+  "device": "cuda",
+  "resolution": 896,
+  "model_init": {
+    "gradient_checkpointing": true
+  },
+  "epochs": 1,
+  "batch_size": 1,
+  "grad_accum_steps": 8,
+  "num_workers": 0,
+  "lr": 2e-06,
+  "lr_encoder": 2e-07,
+  "multi_scale": false,
+  "expanded_scales": false,
+  "scale_jitter": false,
+  "use_ema": false,
+  "tensorboard": false,
+  "wandb": false,
+  "mlflow": false,
+  "clearml": false,
+  "fp16_eval": true,
+  "seed": 42,
+  "run_test": false,
+  "early_stopping": true,
+  "early_stopping_patience": 2,
+  "early_stopping_min_delta": 0.001,
+  "early_stopping_use_ema": false,
+  "checkpoint_interval": 1,
+  "class_names": [
+    "ball"
+  ]
+}

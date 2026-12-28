@@ -1,0 +1,34 @@
+{
+  "task": "ball",
+  "model": "small",
+  "dataset_dir": "data/processed/football-ball-v1",
+  "split_registry": "data/annotations/football-ball-v1-splits.json",
+  "output_dir": "models/checkpoints/rfdetr-small-football-ball-v1-smoke",
+  "device": "cuda",
+  "resolution": 576,
+  "model_init": {
+    "gradient_checkpointing": true
+  },
+  "epochs": 1,
+  "batch_size": 1,
+  "grad_accum_steps": 1,
+  "num_workers": 0,
+  "lr": 0.0001,
+  "lr_encoder": 0.00015,
+  "multi_scale": false,
+  "expanded_scales": false,
+  "scale_jitter": false,
+  "use_ema": false,
+  "tensorboard": false,
+  "wandb": false,
+  "mlflow": false,
+  "clearml": false,
+  "fp16_eval": true,
+  "seed": 42,
+  "run_test": false,
+  "early_stopping": false,
+  "checkpoint_interval": 1,
+  "class_names": [
+    "ball"
+  ]
+}

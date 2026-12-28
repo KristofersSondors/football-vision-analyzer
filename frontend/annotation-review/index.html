@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Ball Review Desk | Football Vision Analyzer</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup" aria-label="Football Vision Analyzer">
+          <div class="brand-mark" aria-hidden="true">
+            <span>F</span>
+            <i></i>
+            <span>V</span>
+          </div>
+          <div>
+            <p class="eyebrow">Football Vision Analyzer</p>
+            <h1>Ball review desk</h1>
+          </div>
+        </div>
+
+        <div class="batch-strip" aria-live="polite">
+          <div class="batch-title-row">
+            <span class="live-chip"><i></i> Local review</span>
+            <strong id="batchName">Loading batch…</strong>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <span id="progressFill"></span>
+          </div>
+          <p id="progressText">Connecting to the annotation session</p>
+        </div>
+
+        <button class="button button-finish" id="finishButton" type="button" disabled>
+          <span>Finish batch</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="m5 10 3 3 7-7" />
+          </svg>
+        </button>
+      </header>
+
+      <main class="workspace">
+        <section class="review-stage" aria-label="Frame review workspace">
+          <div class="stage-toolbar">
+            <div class="frame-identity">
+              <span class="frame-kicker">Source frame</span>
+              <strong id="sourceFrame">—</strong>
+              <span class="timecode" id="timecode">00:00.000</span>
+            </div>
+
+            <div class="tool-group" aria-label="Drawing controls">
+              <button
+                class="tool-button"
+                id="drawButton"
+                type="button"
+                aria-pressed="false"
+                title="Draw a ball box (D)"
+              >
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M4 7V4h3M13 4h3v3M16 13v3h-3M7 16H4v-3" />
+                </svg>
+                Draw box
+              </button>
+              <button
+                class="tool-button"
+                id="clearButton"
+                type="button"
+                title="Reject or clear the selected box (Delete)"
+                disabled
+              >
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="m5 5 10 10M15 5 5 15" />
+                </svg>
+                Clear
+              </button>
+              <label class="suggestion-toggle">
+                <input id="suggestionToggle" type="checkbox" checked />
+                <span aria-hidden="true"></span>
+                Suggestions
+              </label>
+              <label class="suggestion-toggle" title="Display-only local contrast; saved boxes still use original pixel coordinates">
+                <input id="contrastToggle" type="checkbox" />
+                <span aria-hidden="true"></span>
+                Contrast view
+              </label>
+            </div>
+          </div>
+
+          <div class="canvas-viewport" id="canvasViewport">
+            <canvas
+              id="reviewCanvas"
+              width="1280"
+              height="720"
+              tabindex="0"
+              aria-label="Football frame. Select a suggested box or activate Draw box and drag around the ball."
+            ></canvas>
+
+            <div class="stage-message" id="stageMessage" role="status">
+              <span class="loading-ball" aria-hidden="true"></span>
+              <strong id="stageMessageTitle">Loading frame</strong>
+              <small id="stageMessageBody">Preparing the full-resolution image…</small>
+            </div>
+
+            <div class="cursor-readout" id="cursorReadout" aria-hidden="true">x — · y —</div>
+            <div class="draw-hint" id="drawHint">Drag tightly around the ball</div>
+          </div>
+
+          <div class="frame-footer">
+            <button class="nav-button" id="previousButton" type="button" disabled>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.5 4-6 6 6 6" /></svg>
+              Back
+            </button>
+
+            <div class="frame-position">
+              <label for="jumpInput">Frame</label>
+              <input id="jumpInput" type="number" min="1" value="1" inputmode="numeric" />
+              <span id="frameTotal">of —</span>
+              <button class="nav-button" id="nextDraftButton" type="button" disabled>
+                Next AI draft
+              </button>
+              <label for="rangeEndInput" class="range-end-label">Outside picture through</label>
+              <input id="rangeEndInput" type="number" min="1" inputmode="numeric" aria-label="Last frame outside picture" />
+              <button class="nav-button" id="saveRangeButton" type="button" disabled>
+                Save range
+              </button>
+              <span class="saved-indicator" id="savedIndicator"><i></i> Saved</span>
+            </div>
+
+            <div class="save-actions">
+              <button class="button button-exclude" id="excludeNextButton" type="button" disabled
+                title="Keep this frame out of the active-ball training set and move on">
+                Exclude &amp; next
+              </button>
+              <button class="button button-secondary" id="saveButton" type="button" disabled>
+                Save frame
+              </button>
+              <button class="button button-primary" id="saveNextButton" type="button" disabled>
+                Save &amp; next
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6" /></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="review-sidebar" aria-label="Review decisions and inspection tools">
+          <section class="sidebar-section decision-section">
+            <div class="section-heading">
+              <div>
+                <span class="section-index">Decision</span>
+                <h2>What happened to the ball?</h2>
+              </div>
+              <span class="decision-state" id="decisionState">Not decided</span>
+            </div>
+
+            <div class="ai-draft-card" id="aiDraftCard" role="note" hidden>
+              <div class="ai-draft-heading">
+                <span id="aiDraftTitle">AI choice ready</span>
+                <strong id="aiDraftConfidence">Confidence not available</strong>
+              </div>
+              <p id="aiDraftDetail">Check the AI choice before confirming this frame.</p>
+              <small id="aiDraftAdvice">If it looks right, use Save &amp; next. Otherwise correct it first.</small>
+            </div>
+
+            <div class="decision-grid" id="decisionGrid">
+              <button class="decision-card" type="button" data-visibility="visible_clear">
+                <kbd>1</kbd>
+                <span class="decision-icon clear-icon" aria-hidden="true"><i></i></span>
+                <span><strong>Clearly visible</strong><small>Sharp enough to box</small></span>
+              </button>
+              <button class="decision-card" type="button" data-visibility="visible_blurred">
+                <kbd>2</kbd>
+                <span class="decision-icon blur-icon" aria-hidden="true"><i></i></span>
+                <span><strong>Motion-blurred</strong><small>Visible while moving</small></span>
+              </button>
+              <button class="decision-card" type="button" data-visibility="visible_partial">
+                <kbd>3</kbd>
+                <span class="decision-icon partial-icon" aria-hidden="true"><i></i></span>
+                <span><strong>Partly visible</strong><small>Some of the ball is hidden</small></span>
+              </button>
+              <button class="decision-card" type="button" data-visibility="visible_stationary">
+                <kbd>4</kbd>
+                <span class="decision-icon still-icon" aria-hidden="true"><i></i></span>
+                <span><strong>Stationary</strong><small>Resting on the pitch</small></span>
+              </button>
+              <button class="decision-card" type="button" data-visibility="occluded">
+                <kbd>5</kbd>
+                <span class="decision-icon hidden-icon" aria-hidden="true"><i></i></span>
+                <span><strong>Fully hidden</strong><small>Blocked inside the frame</small></span>
+              </button>
+              <button class="decision-card" type="button" data-visibility="out_of_frame">
+                <kbd>6</kbd>
+                <span class="decision-icon outside-icon" aria-hidden="true"><i></i></span>
+                <span><strong>Outside picture</strong><small>Not in the camera view</small></span>
+              </button>
+              <button class="decision-card" type="button" data-visibility="visible_unspecified">
+                <kbd>7</kbd>
+                <span class="decision-icon clear-icon" aria-hidden="true"><i></i></span>
+                <span><strong>Visible ball</strong><small>Box selected; visibility type unspecified</small></span>
+              </button>
+            </div>
+              <div class="tool-group" aria-label="Match ball identity">
+                <button class="tool-button" id="markSpareButton" type="button">Selected box is a spare</button>
+                <button class="tool-button" id="undoSpareButton" type="button">Undo last spare</button>
+              </div>
+              <p id="spareSummary" class="empty-copy">No spare balls marked</p>
+              <label>Match-ball state
+                <select id="playState">
+                  <option value="unknown">Unknown / not labelled</option>
+                  <option value="in_play">In play</option>
+                  <option value="out_of_play">Out of play</option>
+                  <option value="restart">Restart / throw-in / corner</option>
+                </select>
+              </label>
+              <label>Ball situation
+                <select id="ballContext">
+                  <option value="unknown">Uncertain / not labelled</option>
+                  <option value="feet_contact">At feet / foot contact</option>
+                  <option value="body_overlap">Overlapping a body or head</option>
+                  <option value="keeper_hands">Goalkeeper hands / gloves</option>
+                  <option value="player_hands">Other player holding the ball</option>
+                  <option value="net_boundary">Net or image boundary</option>
+                </select>
+              </label>
+              <p class="empty-copy">Mark spare boxes separately. Visibility still describes the match ball; a spare is a football, not a detector negative.</p>
+              <p class="validation-message" id="validationMessage" role="alert"></p>
+          </section>
+
+          <section class="sidebar-section inspection-section">
+            <div class="section-heading compact">
+              <div>
+                <span class="section-index">Inspection</span>
+                <h2>Live ball magnifier</h2>
+              </div>
+              <span class="zoom-chip">06×</span>
+            </div>
+            <div class="loupe-shell">
+              <canvas id="loupeCanvas" width="252" height="180" aria-label="Six times magnified image area"></canvas>
+              <span class="loupe-corner corner-a" aria-hidden="true"></span>
+              <span class="loupe-corner corner-b" aria-hidden="true"></span>
+              <span class="loupe-corner corner-c" aria-hidden="true"></span>
+              <span class="loupe-corner corner-d" aria-hidden="true"></span>
+              <span class="loupe-status" id="loupeStatus">Move over the image</span>
+            </div>
+          </section>
+
+          <section class="sidebar-section proposal-section">
+            <div class="section-heading compact">
+              <div>
+                <span class="section-index">Model assist</span>
+                <h2>Ball suggestions</h2>
+              </div>
+              <span class="count-chip" id="proposalCount">0</span>
+            </div>
+            <div class="proposal-list" id="proposalList">
+              <p class="empty-copy">No suggestions in this frame. Draw the ball if you can see it.</p>
+            </div>
+          </section>
+
+          <section class="sidebar-section geometry-section">
+            <div class="section-heading compact">
+              <div>
+                <span class="section-index">Box</span>
+                <h2>Exact position</h2>
+              </div>
+              <span class="box-source" id="boxSource">No box</span>
+            </div>
+            <div class="coordinate-grid">
+              <label>X <input id="boxX" type="number" min="0" step="0.1" disabled /></label>
+              <label>Y <input id="boxY" type="number" min="0" step="0.1" disabled /></label>
+              <label>Width <input id="boxWidth" type="number" min="1" step="0.1" disabled /></label>
+              <label>Height <input id="boxHeight" type="number" min="1" step="0.1" disabled /></label>
+            </div>
+          </section>
+
+          <details class="shortcuts">
+            <summary>Keyboard shortcuts</summary>
+            <dl>
+              <div><dt><kbd>1</kbd>–<kbd>6</kbd></dt><dd>Choose a decision</dd></div>
+              <div><dt><kbd>D</kbd></dt><dd>Draw a new box</dd></div>
+              <div><dt><kbd>Del</kbd></dt><dd>Clear selected box</dd></div>
+              <div><dt><kbd>Enter</kbd></dt><dd>Save and continue</dd></div>
+              <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous / next frame</dd></div>
+              <div><dt><kbd>Ctrl</kbd> + <kbd>S</kbd></dt><dd>Save this frame</dd></div>
+            </dl>
+          </details>
+        </aside>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog class="finish-dialog" id="finishDialog">
+      <form method="dialog">
+        <button class="dialog-close" value="cancel" aria-label="Close finish dialog" type="submit">×</button>
+      </form>
+      <span class="dialog-kicker">Quality gate</span>
+      <h2 id="finishTitle">Finish this batch?</h2>
+      <p id="finishCopy">Every frame needs a saved decision before the batch can be finalized.</p>
+      <div class="finish-stats" id="finishStats"></div>
+      <div class="finish-errors" id="finishErrors" hidden></div>
+      <div class="dialog-actions">
+        <button class="button button-secondary" id="goToUnfinishedButton" type="button" hidden>
+          Go to first unfinished
+        </button>
+        <button class="button button-primary" id="confirmFinishButton" type="button">
+          Validate &amp; finish
+        </button>
+      </div>
+    </dialog>
+
+    <div class="completion-screen" id="completionScreen" hidden>
+      <div class="completion-card">
+        <div class="completion-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="m10 21 7 7 14-16" /></svg>
+        </div>
+        <span class="dialog-kicker">Batch complete</span>
+        <h2>Every frame passed review.</h2>
+        <p>The reviewed annotations have been saved and are ready for the dataset validation step.</p>
+        <button class="button button-secondary" id="returnButton" type="button">Return to frames</button>
+      </div>
+    </div>
+  </body>
+</html>

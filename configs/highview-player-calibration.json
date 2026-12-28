@@ -1,0 +1,6 @@
+{
+  "reference_frame": 6,
+  "image": [[437, 282], [1653, 343], [1612, 1058], [199, 689], [691, 367]],
+  "pitch": [[0, 0], [52.5, 0], [52.5, 68], [16.5, 54.16], [16.5, 13.84]],
+  "note": "Approximate assistant-picked intersections. Reference dimensions, not surveyed truth. No manual track-ID exclusions: roles come from match-calibrated kit prototypes."
+}

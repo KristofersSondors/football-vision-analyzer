@@ -1,0 +1,47 @@
+{
+  "task": "ball",
+  "model": "small",
+  "dataset_dir": "data/processed/football-ball-post-infactory-focused-v1",
+  "split_registry": "data/annotations/post-infactory-focused-training-v1/training-splits.json",
+  "output_dir": "models/checkpoints/rfdetr-small-post-infactory-focused-v1",
+  "initial_checkpoint": "models/checkpoints/rfdetr-small-infactory-reviewed-160-v1/checkpoint_best_total.pth",
+  "initial_checkpoint_sha256": "5a64e242e77eba35181b08cd0cc0fd2131a117ffbfe838a9b88e3310d874cad0",
+  "experiment": {
+    "name": "post-infactory-focused-v1",
+    "hypothesis": "Approved ball examples and targeted wrong-object crops reduce equipment and sign false detections while preserving recall.",
+    "data_policy": "34 user-reviewed samples added to 2383 images. Two existing training matches; derived negative crops retain parents and offsets. Research-only base data retained.",
+    "evaluation_policy": "Chelsea validation unchanged; compare with initial checkpoint at fixed confidence and on the same external development set. No automatic promotion.",
+    "budget": "Two local RTX 4060 CUDA epochs, batch size 1 with 8 accumulation steps at 896 pixels.",
+    "noncommercial_research_only": true
+  },
+  "device": "cuda",
+  "resolution": 896,
+  "model_init": {
+    "gradient_checkpointing": true
+  },
+  "epochs": 2,
+  "batch_size": 1,
+  "grad_accum_steps": 8,
+  "num_workers": 0,
+  "lr": 2e-06,
+  "lr_encoder": 2e-07,
+  "multi_scale": false,
+  "expanded_scales": false,
+  "scale_jitter": false,
+  "use_ema": false,
+  "tensorboard": false,
+  "wandb": false,
+  "mlflow": false,
+  "clearml": false,
+  "fp16_eval": true,
+  "seed": 42,
+  "run_test": false,
+  "early_stopping": true,
+  "early_stopping_patience": 2,
+  "early_stopping_min_delta": 0.001,
+  "early_stopping_use_ema": false,
+  "checkpoint_interval": 1,
+  "class_names": [
+    "ball"
+  ]
+}

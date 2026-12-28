@@ -1,0 +1,46 @@
+{
+  "task": "ball",
+  "model": "small",
+  "dataset_dir": "data/processed/football-ball-mettarfs-assistant-118-v1",
+  "split_registry": "data/annotations/mettarfs-assistant-118-experiment-v1/training-splits.json",
+  "output_dir": "models/checkpoints/rfdetr-small-mettarfs-assistant-118-v1",
+  "initial_checkpoint": "models/checkpoints/rfdetr-small-football-ball-v3-dev-896/checkpoint_final_epoch_9.pth",
+  "initial_checkpoint_sha256": "5453ffaa2db5e99d69088419a451c9c35058be99bcb7a708e4b1fdf9cdbb8281",
+  "experiment": {
+    "name": "mettarfs-assistant-118-v1",
+    "hypothesis": "Clear ball samples from a genuinely new, edited source improve domain coverage without worsening Chelsea validation.",
+    "data_policy": "118 assistant-screened high-confidence visible balls from the user-provided source, with obvious boot/sign/person false matches excluded. Not human-approved. The rest of 300 samples remain review-only. Treat the full edited source as one train-only group.",
+    "evaluation_policy": "Compare to the frozen incumbent on unchanged Chelsea validation at confidence 0.74, IoU 0.5; never access locked test or auto-promote.",
+    "budget": "Two epochs on local RTX 4060; no cloud upload."
+  },
+  "device": "cuda",
+  "resolution": 896,
+  "model_init": {
+    "gradient_checkpointing": true
+  },
+  "epochs": 2,
+  "batch_size": 1,
+  "grad_accum_steps": 8,
+  "num_workers": 0,
+  "lr": 2e-06,
+  "lr_encoder": 2e-07,
+  "multi_scale": false,
+  "expanded_scales": false,
+  "scale_jitter": false,
+  "use_ema": false,
+  "tensorboard": false,
+  "wandb": false,
+  "mlflow": false,
+  "clearml": false,
+  "fp16_eval": true,
+  "seed": 42,
+  "run_test": false,
+  "early_stopping": true,
+  "early_stopping_patience": 2,
+  "early_stopping_min_delta": 0.001,
+  "early_stopping_use_ema": false,
+  "checkpoint_interval": 1,
+  "class_names": [
+    "ball"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "task": "ball",
+  "model": "small",
+  "dataset_dir": "data/processed/football-ball-downloaded-contact-69-20261027-v1",
+  "split_registry": "data/annotations/downloaded-contact-checked-69-20261027-v1/training-splits.json",
+  "output_dir": "models/checkpoints/downloded-contact-69-2ep-v1",
+  "initial_checkpoint": "outputs/training-experiments/contact-focus-20261026-v1/epoch-2.pth",
+  "initial_checkpoint_sha256": "ad1ad11e41db184dd300fc687b83cd5289ed477b62fadc3049dc5b31bd67fd0a",
+  "experiment": {
+    "name": "downloaded-contact-69-2ep-v1",
+    "noncommercial_research_only": true,
+    "hypothesis": "Improve contact-model native observations with69 new visually checked video frames,32 partial balls from feet/body/keepers/hands. Retain65pct parent-balanced old replay including negatives.",
+    "data_policy": "Assistant-reviewed, not human-reviewed.13 uncertain boxes excluded; new69 are neighboring frames of known training events, not69 independent moments. Exact original2526 views and valid140 preserved. Locked test untouched.118575 excluded from this new training run.",
+    "evaluation_policy": "Fixed final epoch2 only. Same original506 search anchors and strict gates; previous530 output preserved. Compare against109TP/0FP/28FN and4/17 partials, then targeted foot/paint screens and a separate transfer diagnostic. No automatic default promotion.",
+    "budget": "2 local GPU epochs x1536 draws =384 optimizer steps. No cloud charges."
+  },
+  "device": "cuda",
+  "resolution": 896,
+  "model_init": {
+    "gradient_checkpointing": true
+  },
+  "epochs": 2,
+  "batch_size": 1,
+  "grad_accum_steps": 8,
+  "num_workers": 0,
+  "lr": 3e-06,
+  "lr_encoder": 2e-07,
+  "multi_scale": false,
+  "expanded_scales": false,
+  "scale_jitter": false,
+  "use_ema": false,
+  "tensorboard": false,
+  "wandb": false,
+  "mlflow": false,
+  "clearml": false,
+  "fp16_eval": true,
+  "seed": 42,
+  "run_test": false,
+  "early_stopping": false,
+  "early_stopping_patience": 2,
+  "early_stopping_min_delta": 0.001,
+  "early_stopping_use_ema": false,
+  "checkpoint_interval": 1,
+  "class_names": [
+    "ball"
+  ],
+  "balanced_sampling": {
+    "plan_path": "data/annotations/downloaded-contact-checked-69-20261027-v1/sampling-plan.json",
+    "plan_sha256": "6788507aaf529fa334fb84f3a698f10ef1f17eedbaa91c0bf003eaf80124c55a",
+    "samples_per_epoch": 1536
+  },
+  "native_context_crops": {
+    "probability": 0.75,
+    "sizes": [
+      320,
+      640
+    ],
+    "jitter_fraction": 0.2
+  }
+}

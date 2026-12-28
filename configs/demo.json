@@ -1,0 +1,20 @@
+{
+  "output_root": "outputs/jobs",
+  "detector": {
+    "backend": "demo",
+    "model_size": "small",
+    "threshold": 0.35,
+    "class_map": {
+      "0": "demo-object"
+    }
+  },
+  "processing": {
+    "every_n_frames": 1,
+    "max_frames": 100
+  },
+  "render": {
+    "enabled": true,
+    "show_confidence": true
+  }
+}
+

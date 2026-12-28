@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Training room · Football Vision Analyzer</title><link rel="stylesheet" href="/styles.css"><script defer src="/app.js"></script></head>
+<body>
+<header><a href="/" class="brand"><span class="mark">F<span>V</span></span><span>FOOTBALL VISION ANALYZER<small>Training room</small></span></a><span id="connection" class="connection">Connecting…</span></header>
+<main>
+<section class="intro"><div><p class="eyebrow">MODEL DEVELOPMENT / LOCAL GPU</p><h1>Train. Measure.<br><span>Improve the read.</span></h1></div><div id="gpu" class="gpu"><span class="eyebrow">COMPUTE</span><p>Reading GPU…</p></div></section>
+<div id="notice" class="notice" role="status" hidden></div>
+<div class="workspace">
+<section class="run panel" aria-labelledby="run-name"><div class="section-top"><div><p class="eyebrow">CURRENT RUN</p><h2 id="run-name">Loading training history…</h2></div><span id="run-status" class="badge">—</span></div>
+<div class="progress-summary"><strong id="percentage">—</strong><div><span id="epoch">Waiting for a run</span><small id="timing">Progress refreshes every 4 seconds</small></div></div>
+<div id="progress" class="progress" role="progressbar" aria-label="Training progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill"></div></div>
+<div class="progress-footer"><span id="step-count">—</span><span id="image-count">—</span></div>
+<div class="metrics"><div><span>Precision</span><strong id="precision">—</strong><small>Detected balls that were correct</small></div><div><span>Recall</span><strong id="recall">—</strong><small>Visible balls successfully found</small></div><div><span>Validation mAP</span><strong id="map">—</strong><small>Box accuracy across overlap thresholds</small></div></div>
+<div class="chart-heading"><h3>Validation, epoch by epoch</h3><span class="legend"><i></i> Precision <i></i> Recall <i></i> mAP</span></div>
+<div id="chart" class="chart" role="img" aria-label="Validation metric history"></div><p id="metric-note" class="footnote">Scores appear after a full validation pass. Startup sanity checks are excluded.</p>
+</section>
+<aside class="start panel"><p class="eyebrow">YOUR NEXT RUN</p><h2>Start training</h2><p class="description">Choose a prepared experiment. Each run saves its own checkpoints and results.</p><form id="start-form"><label for="config">Training dataset</label><select id="config" required></select><p id="config-detail" class="footnote"></p><label for="epochs">Epochs <span>Full passes through the data</span></label><div class="epoch-control"><input id="epochs" type="number" min="1" max="20" value="2" required><span>1–20 epochs</span></div><p id="research" class="research" hidden>Research use only · This dataset includes noncommercial footage.</p><button id="start-button" type="submit">Start training <span>↗</span></button><p id="start-note" class="footnote">Training runs on this PC. Keep it awake while the run is active.</p></form><div class="checkpoints"><h3>Saved checkpoints</h3><div id="checkpoints">No checkpoints yet.</div></div></aside>
+</div>
+<section class="lower"><div class="history panel"><div class="section-top"><h2>Run history</h2><span id="run-count" class="eyebrow"></span></div><div id="history"></div></div><div class="logs panel"><div class="section-top"><h2>Live log</h2><div class="log-tabs"><button id="output-tab" class="selected" type="button">Training</button><button id="errors-tab" type="button">Diagnostics</button></div></div><pre id="log" tabindex="0">Waiting for output…</pre></div></section>
+<footer><span>FOOTBALL VISION / TRAINING ROOM</span><span>Progress is estimated between logged steps. Validation scores are detector metrics.</span></footer>
+</main></body></html>

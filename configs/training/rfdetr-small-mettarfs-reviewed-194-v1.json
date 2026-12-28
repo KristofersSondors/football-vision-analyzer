@@ -1,0 +1,46 @@
+{
+  "task": "ball",
+  "model": "small",
+  "dataset_dir": "data/processed/football-ball-mettarfs-reviewed-194-v1",
+  "split_registry": "data/annotations/mettarfs-reviewed-194-v1/training-splits.json",
+  "output_dir": "models/checkpoints/rfdetr-small-mettarfs-reviewed-194-v1",
+  "initial_checkpoint": "models/checkpoints/rfdetr-small-football-ball-v3-dev-896/checkpoint_final_epoch_9.pth",
+  "initial_checkpoint_sha256": "5453ffaa2db5e99d69088419a451c9c35058be99bcb7a708e4b1fdf9cdbb8281",
+  "experiment": {
+    "name": "mettarfs-reviewed-194-v1",
+    "hypothesis": "Diverse reviewed new-match balls, occlusions, and negatives improve recall without increasing false positives.",
+    "data_policy": "179 user-reviewed frames plus 15 assistant full-resolution-checked nearby hard frames, all from one train-only video. Seven ambiguous mined frames excluded. Earlier 118-only candidate excluded after regression.",
+    "evaluation_policy": "Compare to incumbent on unchanged held-out Chelsea validation at confidence 0.74 and IoU 0.5; never access locked test or auto-promote.",
+    "budget": "Two local CUDA epochs on RTX 4060; no cloud upload."
+  },
+  "device": "cuda",
+  "resolution": 896,
+  "model_init": {
+    "gradient_checkpointing": true
+  },
+  "epochs": 2,
+  "batch_size": 1,
+  "grad_accum_steps": 8,
+  "num_workers": 0,
+  "lr": 2e-06,
+  "lr_encoder": 2e-07,
+  "multi_scale": false,
+  "expanded_scales": false,
+  "scale_jitter": false,
+  "use_ema": false,
+  "tensorboard": false,
+  "wandb": false,
+  "mlflow": false,
+  "clearml": false,
+  "fp16_eval": true,
+  "seed": 42,
+  "run_test": false,
+  "early_stopping": true,
+  "early_stopping_patience": 2,
+  "early_stopping_min_delta": 0.001,
+  "early_stopping_use_ema": false,
+  "checkpoint_interval": 1,
+  "class_names": [
+    "ball"
+  ]
+}

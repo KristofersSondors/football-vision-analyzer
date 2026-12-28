@@ -1,0 +1,63 @@
+{
+  "output_root": "outputs/jobs",
+  "detector": {
+    "backend": "rfdetr",
+    "model_size": "small",
+    "threshold": 0.15,
+    "class_map": {
+      "1": "player"
+    }
+  },
+  "processing": {
+    "every_n_frames": 6,
+    "max_frames": null
+  },
+  "tracking": {
+    "enabled": true,
+    "backend": "bytetrack",
+    "lost_track_buffer": 30,
+    "track_activation_threshold": 0.25,
+    "high_confidence_threshold": 0.35,
+    "minimum_iou_threshold": 0.1,
+    "minimum_consecutive_frames": 2,
+    "trail_length": 12,
+    "trail_smoothing_alpha": 0.35
+  },
+  "classification": {
+    "enabled": true,
+    "backend": "kit-color",
+    "light_team_label": "white",
+    "green_team_label": "green",
+    "minimum_pixel_fraction": 0.18,
+    "minimum_margin": 0.08,
+    "temporal_decay": 0.85,
+    "lock_after_observations": 12,
+    "lock_confidence": 0.35,
+    "conflict_confidence": 0.15
+  },
+  "field_filter": {
+    "enabled": true,
+    "normalized_polygon": [[0.0, 0.45], [1.0, 0.45], [1.0, 1.0], [0.0, 1.0]],
+    "boundary_margin_pixels": 5.0,
+    "include_uncertain": true
+  },
+  "role_classification": {
+    "enabled": true,
+    "goal_zones": [[[0.78, 0.32], [1.0, 0.32], [1.0, 0.78], [0.78, 0.78]]],
+    "minimum_observations": 20,
+    "minimum_goal_zone_fraction": 0.70
+  },
+  "global_analysis": {
+    "enabled": true,
+    "scan_fps": 1.0,
+    "maximum_samples": 6000,
+    "camera_motion_compensation": true,
+    "motion_feature_points": 300,
+    "scene_cut_threshold": 70.0
+  },
+  "render": {
+    "enabled": true,
+    "show_confidence": true,
+    "show_untracked": false
+  }
+}

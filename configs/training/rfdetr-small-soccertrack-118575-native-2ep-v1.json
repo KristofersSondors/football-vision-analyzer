@@ -1,0 +1,54 @@
+{
+  "task": "ball",
+  "model": "small",
+  "dataset_dir": "data/processed/football-ball-soccertrack-118575-native-v1",
+  "split_registry": "data/annotations/soccertrack-118575-assistant-native-v1/training-splits.json",
+  "output_dir": "models/checkpoints/rfdetr-small-soccertrack-118575-native-2ep-v1",
+  "initial_checkpoint": "models/checkpoints/dashboard-20261021-213143-5a6983/checkpoint_best_total.pth",
+  "initial_checkpoint_sha256": "091da992f0ce2e4271148a53cd1f96e08bb8bbce48954f42d15c5bb3047d6b69",
+  "experiment": {
+    "name": "soccertrack-118575-native-2ep-v1",
+    "noncommercial_research_only": true,
+    "hypothesis": "Bounded transfer trial with one genuinely new match: 44 visually checked positive frames in 16 temporal groups, two native detail views per frame and 3 boot negatives. Keep 85 percent old parent replay; extra correlated views have no extra parent mass.",
+    "data_policy": "Assistant visually checked, explicitly not human-reviewed, user-authorized admission. Validation140 and external243 unchanged; locked test untouched. Research restrictions of older data still apply.",
+    "evaluation_policy": "Same fixed confidence .50/.74, full-frame896, NMS.30, IoU.50 as incumbent. No automatic production promotion.",
+    "budget": "2 local epochs of 1536 samples = 384 optimizer steps. No cloud charges.",
+    "qc_path": "data/annotations/soccertrack-118575-assistant-native-v1/geometry-qc.json",
+    "qc_sha256": "f1ba932fca75533e3da6a357a66f10e294d719b69fa7aab7bbdab1ac34645326"
+  },
+  "device": "cuda",
+  "resolution": 896,
+  "model_init": {
+    "gradient_checkpointing": true
+  },
+  "epochs": 2,
+  "batch_size": 1,
+  "grad_accum_steps": 8,
+  "num_workers": 0,
+  "lr": 2e-06,
+  "lr_encoder": 2e-07,
+  "multi_scale": false,
+  "expanded_scales": false,
+  "scale_jitter": false,
+  "use_ema": false,
+  "tensorboard": false,
+  "wandb": false,
+  "mlflow": false,
+  "clearml": false,
+  "fp16_eval": true,
+  "seed": 42,
+  "run_test": false,
+  "early_stopping": true,
+  "early_stopping_patience": 2,
+  "early_stopping_min_delta": 0.001,
+  "early_stopping_use_ema": false,
+  "checkpoint_interval": 1,
+  "class_names": [
+    "ball"
+  ],
+  "balanced_sampling": {
+    "plan_path": "data/annotations/soccertrack-118575-assistant-native-v1/sampling-replay-85-native-15.json",
+    "plan_sha256": "81b344a6dcb2b10d201bb0380c7a3557b756b3def51866ec2b8cb02adbc68fb5",
+    "samples_per_epoch": 1536
+  }
+}

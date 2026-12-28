@@ -1,0 +1,35 @@
+{
+  "output_root": "outputs/player-high-detail-day-118575",
+  "detector": {
+    "backend": "rfdetr", "model_size": "small", "inference_resolution": 896,
+    "threshold": 0.35, "class_map": {"1": "player"},
+    "class_thresholds": {"1": 0.35}, "nms_iou_threshold": 0.4,
+    "tiled_class_ids": [1], "tile_rows": 2, "tile_columns": 3,
+    "tile_overlap_ratio": 0.15
+  },
+  "processing": {"every_n_frames": 1, "max_frames": 250, "save_raw_detections": true},
+  "tracking": {
+    "enabled": true, "backend": "bytetrack", "track_rejected_people": false,
+    "track_activation_threshold": 0.35, "high_confidence_threshold": 0.35,
+    "minimum_iou_threshold": 0.08, "minimum_consecutive_frames": 2,
+    "lost_track_buffer": 25
+  },
+  "ball_tracking": {"enabled": false}, "classification": {"enabled": false},
+  "field_filter": {
+    "enabled": true, "strategy": "manual",
+    "normalized_polygon": [
+      [0.025, 0.550], [0.063, 0.475], [0.114, 0.383], [0.183, 0.296],
+      [0.252, 0.226], [0.322, 0.177], [0.400, 0.149], [0.500, 0.140],
+      [0.600, 0.151], [0.690, 0.179], [0.757, 0.228], [0.819, 0.291],
+      [0.880, 0.371], [0.928, 0.452], [0.963, 0.511], [0.900, 0.551],
+      [0.800, 0.592], [0.700, 0.627], [0.600, 0.650], [0.500, 0.662],
+      [0.400, 0.659], [0.300, 0.646], [0.200, 0.622], [0.100, 0.587]
+    ],
+    "boundary_margin_pixels": 12, "include_uncertain": true
+  },
+  "role_classification": {"enabled": false}, "global_analysis": {"enabled": false},
+  "render": {
+    "enabled": true, "show_confidence": false, "show_untracked": false,
+    "show_player_trails": false, "show_ball_trail": false
+  }
+}

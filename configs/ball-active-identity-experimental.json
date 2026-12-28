@@ -1,0 +1,26 @@
+{
+  "output_root": "outputs/experimental-active-identity-jobs",
+  "ball_detector": {
+    "backend": "rfdetr",
+    "model_size": "small",
+    "checkpoint_path": "models/checkpoints/dashboard-20261021-213143-5a6983/checkpoint_best_total.pth",
+    "expected_class_names": ["ball"],
+    "inference_resolution": 1280,
+    "threshold": 0.15,
+    "class_map": {"0": "ball"},
+    "class_thresholds": {"0": 0.15},
+    "nms_iou_threshold": 0.3
+  },
+  "ball_tracking": {
+    "enabled": true,
+    "minimum_confidence": 0.15,
+    "high_confidence_start": 0.74,
+    "low_confidence_player_overlap_threshold": 0.35,
+    "foot_zone_reacquisition_minimum_confidence": 0.74,
+    "maximum_distance_ratio": 0.02,
+    "startup_confirmation_frames": 3,
+    "challenger_recovery_enabled": false,
+    "require_explicit_reselection_after_loss": true,
+    "occlusion_continuation_enabled": true
+  }
+}

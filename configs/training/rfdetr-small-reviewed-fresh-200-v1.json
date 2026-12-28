@@ -1,0 +1,46 @@
+{
+  "task": "ball",
+  "model": "small",
+  "dataset_dir": "data/processed/football-ball-reviewed-fresh-200-v1",
+  "split_registry": "data/annotations/reviewed-fresh-200-round-v1/training-splits.json",
+  "output_dir": "models/checkpoints/rfdetr-small-reviewed-fresh-200-v1",
+  "initial_checkpoint": "models/checkpoints/rfdetr-small-football-ball-v3-dev-896/checkpoint_final_epoch_9.pth",
+  "initial_checkpoint_sha256": "5453ffaa2db5e99d69088419a451c9c35058be99bcb7a708e4b1fdf9cdbb8281",
+  "experiment": {
+    "name": "human-reviewed-fresh-200-v1",
+    "hypothesis": "Two newly reviewed temporal bursts sets improve ball detection beyond reusing old labelled moments.",
+    "data_policy": "Add the latest 200 human-reviewed France/night frames (163 visible balls, 37 non-visible decisions) to the prior reviewed training set. Correlated bursts are not independent matches. Preserve validation and locked test. No unreviewed boxes or external data. Resolution held at 896 to isolate new-data effect.",
+    "evaluation_policy": "Fixed Chelsea development comparison at confidence 0.74 and IoU 0.5; unchanged validation, locked test not materialized. No automatic deployment. Whole-frame training may underrepresent tiny balls relative to tiled deployment.",
+    "budget": "Two local GPU epochs from incumbent v3; no cloud compute or upload."
+  },
+  "device": "cuda",
+  "resolution": 896,
+  "model_init": {
+    "gradient_checkpointing": true
+  },
+  "epochs": 2,
+  "batch_size": 1,
+  "grad_accum_steps": 8,
+  "num_workers": 0,
+  "lr": 1e-05,
+  "lr_encoder": 1e-06,
+  "multi_scale": false,
+  "expanded_scales": false,
+  "scale_jitter": false,
+  "use_ema": false,
+  "tensorboard": false,
+  "wandb": false,
+  "mlflow": false,
+  "clearml": false,
+  "fp16_eval": true,
+  "seed": 42,
+  "run_test": false,
+  "early_stopping": true,
+  "early_stopping_patience": 2,
+  "early_stopping_min_delta": 0.001,
+  "early_stopping_use_ema": false,
+  "checkpoint_interval": 1,
+  "class_names": [
+    "ball"
+  ]
+}

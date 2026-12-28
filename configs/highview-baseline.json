@@ -1,0 +1,125 @@
+{
+  "output_root": "outputs/jobs",
+  "detector": {
+    "backend": "rfdetr",
+    "model_size": "small",
+    "threshold": 0.15,
+    "nms_iou_threshold": 0.65,
+    "class_map": {
+      "1": "player",
+      "37": "ball"
+    },
+    "class_thresholds": {
+      "1": 0.2,
+      "37": 0.15
+    },
+    "tiled_class_ids": [37],
+    "tile_rows": 2,
+    "tile_columns": 2,
+    "tile_overlap_ratio": 0.2
+  },
+  "processing": {
+    "every_n_frames": 1,
+    "max_frames": null
+  },
+  "tracking": {
+    "enabled": true,
+    "backend": "bytetrack",
+    "lost_track_buffer": 25,
+    "track_activation_threshold": 0.2,
+    "high_confidence_threshold": 0.3,
+    "minimum_iou_threshold": 0.08,
+    "minimum_consecutive_frames": 2,
+    "trail_length": 15,
+    "trail_smoothing_alpha": 0.35
+  },
+  "ball_tracking": {
+    "enabled": true,
+    "label": "ball",
+    "track_id_offset": 1000000,
+    "minimum_confidence": 0.15,
+    "high_confidence_start": 0.35,
+    "maximum_gap_seconds": 0.6,
+    "maximum_distance_ratio": 0.08,
+    "maximum_speed_ratio_per_second": 0.9,
+    "maximum_area_ratio": 0.001,
+    "minimum_aspect_ratio": 0.25,
+    "maximum_aspect_ratio": 4.0,
+    "nms_iou_threshold": 0.3,
+    "motion_weight": 0.7,
+    "low_confidence_player_overlap_threshold": 0.35,
+    "player_overlap_upper_body_fraction": 0.72,
+    "foot_zone_reacquisition_minimum_confidence": 0.25,
+    "tentative_reacquisition_gap_seconds": 0.12,
+    "tentative_confirmation_window_seconds": 0.12
+  },
+  "classification": {
+    "enabled": true,
+    "backend": "kit-color",
+    "light_team_label": "Tottenham",
+    "green_team_label": "Watford",
+    "minimum_pixel_fraction": 0.12,
+    "minimum_margin": 0.06,
+    "temporal_decay": 0.9,
+    "lock_after_observations": 8,
+    "lock_confidence": 0.2,
+    "conflict_confidence": 0.45,
+    "colored_hue_min": 20,
+    "colored_hue_max": 38,
+    "colored_saturation_min": 60,
+    "light_saturation_max": 48,
+    "light_value_min": 110,
+    "identity_repair_enabled": true,
+    "identity_minimum_margin": 0.15,
+    "identity_contact_ioa_threshold": 0.4,
+    "identity_clean_ioa_threshold": 0.2,
+    "identity_baseline_observations": 20,
+    "identity_baseline_dominance": 0.8,
+    "identity_reciprocal_window_observations": 10,
+    "identity_reciprocal_required_observations": 8,
+    "identity_confirmation_observations": 5,
+    "identity_contact_window_seconds": 1.5,
+    "identity_swap_cooldown_seconds": 1.0
+  },
+  "field_filter": {
+    "enabled": true,
+    "strategy": "automatic",
+    "normalized_polygon": [],
+    "boundary_margin_pixels": 8.0,
+    "include_uncertain": false,
+    "analysis_width": 960,
+    "prepass_fps": 1.0,
+    "prepass_maximum_samples": 900,
+    "hue_search_min": 25,
+    "hue_search_max": 95,
+    "hue_radius": 10,
+    "saturation_min": 45,
+    "value_min": 50,
+    "minimum_component_fraction": 0.2,
+    "maximum_component_fraction": 0.9,
+    "touchline_inset_ratio": 0.026,
+    "hold_last_seconds": 0.5
+  },
+  "role_classification": {
+    "enabled": false,
+    "goal_zones": [],
+    "minimum_observations": 20,
+    "minimum_goal_zone_fraction": 0.7,
+    "require_unknown_team": true
+  },
+  "global_analysis": {
+    "enabled": true,
+    "scan_fps": 1.0,
+    "maximum_samples": 6000,
+    "camera_motion_compensation": true,
+    "motion_feature_points": 300,
+    "scene_cut_threshold": 70.0
+  },
+  "render": {
+    "enabled": true,
+    "show_confidence": true,
+    "show_untracked": false,
+    "show_player_trails": false,
+    "show_ball_trail": true
+  }
+}

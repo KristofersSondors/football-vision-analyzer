@@ -1,0 +1,25 @@
+{
+  "output_root": "outputs/experimental-hf-ball-full-1280-field-jobs",
+  "ball_detector": {
+    "backend": "rfdetr",
+    "model_size": "small",
+    "checkpoint_path": "models/checkpoints/rfdetr-small-hf-clip-group-v1/checkpoint_best_total.pth",
+    "expected_class_names": ["ball"],
+    "inference_resolution": 1280,
+    "threshold": 0.5,
+    "class_map": {"0": "ball"},
+    "class_thresholds": {"0": 0.5},
+    "nms_iou_threshold": 0.3
+  },
+  "ball_tracking": {
+    "enabled": true,
+    "minimum_confidence": 0.5,
+    "high_confidence_start": 0.6,
+    "startup_confirmation_frames": 2,
+    "foot_zone_reacquisition_minimum_confidence": 0.74
+  },
+  "field_filter": {
+    "enabled": true,
+    "strategy": "automatic"
+  }
+}

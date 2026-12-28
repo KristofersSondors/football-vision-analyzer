@@ -1,0 +1,46 @@
+{
+  "task": "ball",
+  "model": "small",
+  "dataset_dir": "data/processed/football-ball-france-next-2000-v1",
+  "split_registry": "data/annotations/france-next-2000-training-round-v1/training-splits.json",
+  "output_dir": "models/checkpoints/rfdetr-small-france-next-2000-v1",
+  "initial_checkpoint": "models/checkpoints/rfdetr-small-contact-v1/checkpoint_best_total.pth",
+  "initial_checkpoint_sha256": "0295f9ff5b46ceb49863a5e5ab647667538eb0478c7bafbce1ec0d53a1adaa2a",
+  "experiment": {
+    "name": "france-reviewed-next-2000-v1",
+    "hypothesis": "Reviewed throw-in, flight, and left-flank examples improve partial-ball recall without adding boot/board false detections.",
+    "data_policy": "Add exactly 2,000 saved and finalized France frames to train. They are highly correlated consecutive frames, not 2,000 independent scenes. Preserve the existing diverse train batches and unchanged Chelsea validation; Watford test remains locked.",
+    "evaluation_policy": "Separate candidate; compare with the existing contact-v1 baseline on fixed Chelsea validation at 0.74 confidence, IoU 0.5. No automatic production promotion or locked-test access.",
+    "budget": "One local GPU epoch, conservative learning rate, no cloud compute or uploads."
+  },
+  "device": "cuda",
+  "resolution": 896,
+  "model_init": {
+    "gradient_checkpointing": true
+  },
+  "epochs": 1,
+  "batch_size": 1,
+  "grad_accum_steps": 8,
+  "num_workers": 0,
+  "lr": 2e-06,
+  "lr_encoder": 2e-07,
+  "multi_scale": false,
+  "expanded_scales": false,
+  "scale_jitter": false,
+  "use_ema": false,
+  "tensorboard": false,
+  "wandb": false,
+  "mlflow": false,
+  "clearml": false,
+  "fp16_eval": true,
+  "seed": 42,
+  "run_test": false,
+  "early_stopping": true,
+  "early_stopping_patience": 2,
+  "early_stopping_min_delta": 0.001,
+  "early_stopping_use_ema": false,
+  "checkpoint_interval": 1,
+  "class_names": [
+    "ball"
+  ]
+}

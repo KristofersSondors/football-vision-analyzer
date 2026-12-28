@@ -1,0 +1,21 @@
+{
+  "status": "approved_matched_trials_launched",
+  "review_batch": "data/annotations/balanced-hard-ball-crops-review-100-v1",
+  "review_images": 100,
+  "training_started": true,
+  "workflow_status": "outputs/training-experiments/balanced-hard-100-matched-v1/status.json",
+  "base_dataset": "data/processed/football-ball-partial-identity-approved-v1",
+  "initial_checkpoint": "models/checkpoints/dashboard-20261021-213143-5a6983/checkpoint_best_total.pth",
+  "initial_checkpoint_sha256": "091da992f0ce2e4271148a53cd1f96e08bb8bbce48954f42d15c5bb3047d6b69",
+  "source_policy": "Only existing training-parent pixels. No validation or test crop mining. Reused and near-adjacent views are not new independent examples.",
+  "approval_policy": "Require all review items saved or excluded; verify saved-state and export hashes. Apply confirmed box/visibility/context corrections equally to all three arms. Quarantine suspect original parents from every arm rather than inventing whole-frame negative labels from crop rejection.",
+  "arms": [
+    {"name": "uniform_full", "views": "corrected parent frames only", "parent_sampling": "uniform"},
+    {"name": "balanced_full", "views": "same corrected parent frames only", "parent_sampling": "group then source then parent"},
+    {"name": "balanced_crop", "views": "same parent draws as balanced_full, choose original or approved crop with equal probability when available", "parent_sampling": "identical parent RNG and weights to balanced_full; separate view RNG"}
+  ],
+  "balanced_group_masses": {"partial": 0.4, "blurred": 0.2, "easy": 0.25, "background": 0.15},
+  "budget_per_arm": {"epochs": 1, "samples_per_epoch": 2432, "batch_size": 1, "grad_accum_steps": 8, "optimizer_steps": 304, "seed": 42, "resolution": 896, "lr": 0.000002, "lr_encoder": 0.0000002},
+  "evaluation": {"split": "valid", "unchanged_images": 140, "fixed_confidences": [0.5, 0.74], "primary_confidence": 0.5, "iou": 0.5, "inference_view": "full frame", "partial_subset_size": 17, "test_locked": true, "automatic_promotion": false},
+  "limitations": "Repeated development validation, small partial subset, correlated crops and imperfect old labels. Native crops increase the ball's relative scale, not recover missing image information. Training-fit crop accuracy is not evidence of full-frame generalization. Single-GPU sampler only. This file is a plan, not a runnable training configuration."
+}

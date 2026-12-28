@@ -1,0 +1,8 @@
+{
+  "reference_frame": 6,
+  "excluded_track_ids": [1],
+  "exclusion_note": "Track 1 visually identified as cyan-shirt referee in this short preview; manual display correction only, not model recognition.",
+  "image": [[437, 282], [1653, 343], [1612, 1058], [199, 689], [691, 367]],
+  "pitch": [[0, 0], [52.5, 0], [52.5, 68], [16.5, 54.16], [16.5, 13.84]],
+  "note": "Assistant-picked approximate intersections, not surveyed truth. Reference 105 by 68 m. Development preview only."
+}

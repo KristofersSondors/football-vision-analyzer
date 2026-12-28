@@ -1,0 +1,52 @@
+{
+  "task": "ball",
+  "model": "small",
+  "dataset_dir": "data/processed/football-ball-balanced-100-crops-v1",
+  "split_registry": "data/annotations/balanced-hard-100-approved-v1/crop-training-splits.json",
+  "output_dir": "models/checkpoints/rfdetr-small-contact-focus-3ep-v1",
+  "initial_checkpoint": "models/checkpoints/dashboard-20261026-145306-e4762e/checkpoint_best_total.pth",
+  "initial_checkpoint_sha256": "3455d71864a3319c1ef3636694877df6ac33008983a0505fd7d3e3422631a2c0",
+  "experiment": {
+    "name": "contact-focus-3ep-v1",
+    "noncommercial_research_only": true,
+    "hypothesis": "Improve occluded-ball recognition with context-focused replay of 53 reviewed feet and 23 reviewed body-overlap parents. Raise decoder/head LR to 1e-5 while keeping encoder LR 2e-7 and the precision checkpoint as the starting point.",
+    "data_policy": "Only immutable 2526-image approved crop dataset. No new assistant drafts, validation pixels, or test examples admitted. Correlated crop views are not independent data.",
+    "evaluation_policy": "Score all three epoch snapshots at fixed .50/.74 full-frame896 NMS.30 IoU.50, not just the checkpoint selected by overall mAP. Require partial TP > 1, Chelsea TP >= 112/FP=0 and external TP >=116/FP<=7 at .50. No automatic promotion; reused development sources.",
+    "budget": "3 local epochs x1536 samples =576 optimizer steps; no cloud training."
+  },
+  "device": "cuda",
+  "resolution": 896,
+  "model_init": {
+    "gradient_checkpointing": true
+  },
+  "epochs": 3,
+  "batch_size": 1,
+  "grad_accum_steps": 8,
+  "num_workers": 0,
+  "lr": 1e-05,
+  "lr_encoder": 2e-07,
+  "multi_scale": false,
+  "expanded_scales": false,
+  "scale_jitter": false,
+  "use_ema": false,
+  "tensorboard": false,
+  "wandb": false,
+  "mlflow": false,
+  "clearml": false,
+  "fp16_eval": true,
+  "seed": 42,
+  "run_test": false,
+  "early_stopping": false,
+  "early_stopping_patience": 2,
+  "early_stopping_min_delta": 0.001,
+  "early_stopping_use_ema": false,
+  "checkpoint_interval": 1,
+  "class_names": [
+    "ball"
+  ],
+  "balanced_sampling": {
+    "plan_path": "outputs/training-experiments/contact-focus-20261026-v1/sampling-plan.json",
+    "plan_sha256": "53d1e098f2cad589ee4d5d9198e2311c8343ff9c0e636ad13a63135ba99bd20a",
+    "samples_per_epoch": 1536
+  }
+}

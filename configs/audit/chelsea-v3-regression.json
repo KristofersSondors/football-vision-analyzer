@@ -1,0 +1,109 @@
+{
+  "output_root": "outputs/audit-inference-v3",
+  "detector": {
+    "backend": "rfdetr",
+    "model_size": "small",
+    "threshold": 0.2,
+    "nms_iou_threshold": 0.65,
+    "class_map": {
+      "1": "player"
+    },
+    "class_thresholds": {
+      "1": 0.2
+    }
+  },
+  "ball_detector": {
+    "backend": "rfdetr",
+    "model_size": "small",
+    "checkpoint_path": "models/checkpoints/rfdetr-small-football-ball-v3-dev-896/checkpoint_final_epoch_9.pth",
+    "expected_class_names": [
+      "ball"
+    ],
+    "inference_resolution": 896,
+    "threshold": 0.74,
+    "nms_iou_threshold": 0.3,
+    "class_map": {
+      "0": "ball"
+    },
+    "class_thresholds": {
+      "0": 0.74
+    }
+  },
+  "processing": {
+    "every_n_frames": 1,
+    "max_frames": 700
+  },
+  "tracking": {
+    "enabled": true,
+    "backend": "bytetrack",
+    "lost_track_buffer": 25,
+    "track_activation_threshold": 0.2,
+    "high_confidence_threshold": 0.3,
+    "minimum_iou_threshold": 0.08,
+    "minimum_consecutive_frames": 2,
+    "trail_length": 15,
+    "trail_smoothing_alpha": 0.35
+  },
+  "ball_tracking": {
+    "enabled": true,
+    "label": "ball",
+    "track_id_offset": 1000000,
+    "minimum_confidence": 0.74,
+    "high_confidence_start": 0.74,
+    "maximum_gap_seconds": 0.6,
+    "maximum_distance_ratio": 0.08,
+    "maximum_speed_ratio_per_second": 0.9,
+    "maximum_area_ratio": 0.001,
+    "minimum_aspect_ratio": 0.25,
+    "maximum_aspect_ratio": 4,
+    "nms_iou_threshold": 0.3,
+    "motion_weight": 0.7,
+    "low_confidence_player_overlap_threshold": 0.35,
+    "player_overlap_upper_body_fraction": 0.72,
+    "foot_zone_reacquisition_minimum_confidence": 0.74,
+    "tentative_reacquisition_gap_seconds": 0.12,
+    "tentative_confirmation_window_seconds": 0.12
+  },
+  "classification": {
+    "enabled": false
+  },
+  "field_filter": {
+    "enabled": true,
+    "strategy": "manual",
+    "normalized_polygon": [
+      [
+        0,
+        0.15
+      ],
+      [
+        1,
+        0.15
+      ],
+      [
+        1,
+        0.92
+      ],
+      [
+        0,
+        0.92
+      ]
+    ],
+    "boundary_margin_pixels": 8,
+    "include_uncertain": false,
+    "analysis_width": 960
+  },
+  "role_classification": {
+    "enabled": false
+  },
+  "global_analysis": {
+    "enabled": false,
+    "camera_motion_compensation": false
+  },
+  "render": {
+    "enabled": true,
+    "show_confidence": true,
+    "show_untracked": false,
+    "show_player_trails": false,
+    "show_ball_trail": true
+  }
+}

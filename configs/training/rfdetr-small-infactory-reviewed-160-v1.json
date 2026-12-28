@@ -1,0 +1,47 @@
+{
+  "task": "ball",
+  "model": "small",
+  "dataset_dir": "data/processed/football-ball-infactory-reviewed-160-v1",
+  "split_registry": "data/annotations/infactory-reviewed-160-v1/training-splits.json",
+  "output_dir": "models/checkpoints/rfdetr-small-infactory-reviewed-160-v1",
+  "initial_checkpoint": "models/checkpoints/rfdetr-small-hf-clip-group-v1/checkpoint_best_total.pth",
+  "initial_checkpoint_sha256": "d7f45c5aa1b4a32098eb7a24f7318369bdf71f512ff054d7af30bcb272fc4ac0",
+  "experiment": {
+    "name": "infactory-reviewed-160-v1",
+    "hypothesis": "New human-corrected visible, partial, blurred and absent-ball frames improve ball detection on fixed development validation.",
+    "data_policy": "160 reviewed frames added to existing 2223 train images; noncommercial research only. Consecutive replay frames are correlated. Anonymized clip identities do not prove match independence.",
+    "evaluation_policy": "Keep Chelsea 140-image validation unchanged; compare candidate against the starting checkpoint. Watford test stays locked. Infactory 588-frame holdout is pending review. No automatic default promotion.",
+    "budget": "Two local RTX 4060 CUDA epochs, batch size 1 with 8 accumulation steps at 896 pixels.",
+    "noncommercial_research_only": true
+  },
+  "device": "cuda",
+  "resolution": 896,
+  "model_init": {
+    "gradient_checkpointing": true
+  },
+  "epochs": 2,
+  "batch_size": 1,
+  "grad_accum_steps": 8,
+  "num_workers": 0,
+  "lr": 2e-06,
+  "lr_encoder": 2e-07,
+  "multi_scale": false,
+  "expanded_scales": false,
+  "scale_jitter": false,
+  "use_ema": false,
+  "tensorboard": false,
+  "wandb": false,
+  "mlflow": false,
+  "clearml": false,
+  "fp16_eval": true,
+  "seed": 42,
+  "run_test": false,
+  "early_stopping": true,
+  "early_stopping_patience": 2,
+  "early_stopping_min_delta": 0.001,
+  "early_stopping_use_ema": false,
+  "checkpoint_interval": 1,
+  "class_names": [
+    "ball"
+  ]
+}

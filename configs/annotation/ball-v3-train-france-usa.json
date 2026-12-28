@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "source_match_id": "france-v-united-states-2019-wwc",
+  "source_sha256": "c93ce8318ce9c12d59595f06ccadce8f321210dc56beb8c4cb4888b16f16f273",
+  "parent_source_video": "data/local\\tactical-match.mp4",
+  "parent_source_sha256": "c93ce8318ce9c12d59595f06ccadce8f321210dc56beb8c4cb4888b16f16f273",
+  "segments": [
+    {
+      "id": "wide-build-up",
+      "start_seconds": 900.0,
+      "end_seconds": 916.0,
+      "interval_seconds": 0.2,
+      "reason": "Wide goalkeeper-to-attack buildup with a small distant ball and long passes"
+    },
+    {
+      "id": "attacking-third-pan",
+      "start_seconds": 1500.0,
+      "end_seconds": 1516.0,
+      "interval_seconds": 0.2,
+      "reason": "Attacking-third open play with a tiny ball, backpass, and camera movement"
+    },
+    {
+      "id": "tackle-occlusion-reframe",
+      "start_seconds": 2660.0,
+      "end_seconds": 2676.0,
+      "interval_seconds": 0.2,
+      "reason": "Right-wing approach, close-player tackle occlusion, and rapid camera reframing"
+    },
+    {
+      "id": "goalmouth-cross-clearance",
+      "start_seconds": 3900.0,
+      "end_seconds": 3916.0,
+      "interval_seconds": 0.2,
+      "reason": "Crowded goalmouth cross and clearance with partial visibility and corner-area transition"
+    },
+    {
+      "id": "stationary-free-kick-flight",
+      "start_seconds": 6000.0,
+      "end_seconds": 6016.0,
+      "interval_seconds": 0.2,
+      "reason": "Stationary free kick and defensive wall followed by ball flight and goal-area occlusion"
+    }
+  ],
+  "timestamps": []
+}

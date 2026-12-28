@@ -1,0 +1,46 @@
+{
+  "task": "ball",
+  "model": "small",
+  "dataset_dir": "data/processed/football-ball-hf-clip-group-v1",
+  "split_registry": "data/annotations/hf-martinjolif-clip-group-v1/training-splits.json",
+  "output_dir": "models/checkpoints/rfdetr-small-hf-clip-group-v1",
+  "initial_checkpoint": "models/checkpoints/rfdetr-small-football-ball-v3-dev-896/checkpoint_final_epoch_9.pth",
+  "initial_checkpoint_sha256": "5453ffaa2db5e99d69088419a451c9c35058be99bcb7a708e4b1fdf9cdbb8281",
+  "experiment": {
+    "name": "hf-clip-group-v1",
+    "hypothesis": "Whole-clip-diverse, published ball labels improve unseen broadcast camera recall without regressing Chelsea or Metta/RFS.",
+    "data_policy": "11 external source clips, 30 spaced positive frames each. Third-party annotations are format-checked and sample-audited, not individually verified. Three entirely separate source clips are external development holdout. Existing Metta/RFS reviewed images remain train-only.",
+    "evaluation_policy": "Chelsea 140-image project validation remains byte-for-byte unchanged. Evaluate three source-group-held-out external clips separately; no original Watford final test, no auto-promotion.",
+    "budget": "Two CUDA epochs on local RTX 4060; no cloud charge."
+  },
+  "device": "cuda",
+  "resolution": 896,
+  "model_init": {
+    "gradient_checkpointing": true
+  },
+  "epochs": 2,
+  "batch_size": 1,
+  "grad_accum_steps": 8,
+  "num_workers": 0,
+  "lr": 2e-06,
+  "lr_encoder": 2e-07,
+  "multi_scale": false,
+  "expanded_scales": false,
+  "scale_jitter": false,
+  "use_ema": false,
+  "tensorboard": false,
+  "wandb": false,
+  "mlflow": false,
+  "clearml": false,
+  "fp16_eval": true,
+  "seed": 42,
+  "run_test": false,
+  "early_stopping": true,
+  "early_stopping_patience": 2,
+  "early_stopping_min_delta": 0.001,
+  "early_stopping_use_ema": false,
+  "checkpoint_interval": 1,
+  "class_names": [
+    "ball"
+  ]
+}

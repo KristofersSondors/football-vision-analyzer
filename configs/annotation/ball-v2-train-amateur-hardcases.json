@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "source_match_id": "afa-olaine-v-fs-metta",
+  "source_sha256": "ad505e8e541370b5b8105dcc67c6d66cca1b38677cef11e8601eb2b811ec5ae3",
+  "parent_source_video": "data/local\\amateur-game.mp4",
+  "parent_source_sha256": "ad505e8e541370b5b8105dcc67c6d66cca1b38677cef11e8601eb2b811ec5ae3",
+  "segments": [
+    {
+      "id": "late-play-opening",
+      "start_seconds": 5660.0,
+      "end_seconds": 5690.0,
+      "interval_seconds": 0.2,
+      "reason": "Dense fast-play sequence with pans, player clusters, blur, and partial ball occlusion"
+    },
+    {
+      "id": "late-play-closing",
+      "start_seconds": 5720.0,
+      "end_seconds": 5750.0,
+      "interval_seconds": 0.2,
+      "reason": "Dense transition sequence with small moving balls, challenges, and reacquisition cases"
+    },
+    {
+      "id": "set-piece-context",
+      "start_seconds": 1460.0,
+      "end_seconds": 1470.0,
+      "interval_seconds": 0.5,
+      "reason": "Crowded penalty-area and restart context for occlusion, stationary-ball, and hard-negative review"
+    }
+  ],
+  "timestamps": []
+}

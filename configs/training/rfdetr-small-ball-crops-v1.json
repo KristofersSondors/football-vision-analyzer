@@ -1,0 +1,46 @@
+{
+  "task": "ball",
+  "model": "small",
+  "dataset_dir": "data/processed/football-ball-crops-v1",
+  "split_registry": "data/annotations/ball-crops-train-v1/training-splits.json",
+  "output_dir": "models/checkpoints/rfdetr-small-ball-crops-v1",
+  "initial_checkpoint": "models/checkpoints/rfdetr-small-hf-clip-group-v1/checkpoint_best_total.pth",
+  "initial_checkpoint_sha256": "d7f45c5aa1b4a32098eb7a24f7318369bdf71f512ff054d7af30bcb272fc4ac0",
+  "experiment": {
+    "name": "ball-crops-train-v1",
+    "hypothesis": "Train-side reviewed small-ball crops improve tiny/partly-visible recall without excessive false balls.",
+    "data_policy": "Derived train-only crops; original match identities retained. Chelsea valid frozen. Watford test excluded.",
+    "evaluation_policy": "Compare Chelsea and external clip-group holdout; no automatic promotion.",
+    "budget": "Two local CUDA epochs; no cloud charge."
+  },
+  "device": "cuda",
+  "resolution": 896,
+  "model_init": {
+    "gradient_checkpointing": true
+  },
+  "epochs": 2,
+  "batch_size": 1,
+  "grad_accum_steps": 8,
+  "num_workers": 0,
+  "lr": 2e-06,
+  "lr_encoder": 2e-07,
+  "multi_scale": false,
+  "expanded_scales": false,
+  "scale_jitter": false,
+  "use_ema": false,
+  "tensorboard": false,
+  "wandb": false,
+  "mlflow": false,
+  "clearml": false,
+  "fp16_eval": true,
+  "seed": 42,
+  "run_test": false,
+  "early_stopping": true,
+  "early_stopping_patience": 2,
+  "early_stopping_min_delta": 0.001,
+  "early_stopping_use_ema": false,
+  "checkpoint_interval": 1,
+  "class_names": [
+    "ball"
+  ]
+}
