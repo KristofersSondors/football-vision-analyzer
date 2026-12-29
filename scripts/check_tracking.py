@@ -15,6 +15,7 @@ if __name__ == "__main__":
         "-m",
         "pytest",
         "-q",
+        "tests/test_detector_first.py",
         "tests/test_temporary_identity.py",
         "tests/test_temporal_crossing.py",
         "tests/test_global_identity.py",

@@ -6,6 +6,7 @@ requires-python = ">=3.11,<3.14"
 dependencies = [
   "numpy>=2.1,<3",
   "opencv-python>=4.10,<6",
+  "scipy>=1.12,<2",
   "trackers==2.6.0",
 ]
 

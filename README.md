@@ -26,7 +26,19 @@ The [tracking checks](scripts/check_tracking.py) run the demo, 39 CPU tests and 
 4. **Filter doubtful detections.** Use [box geometry and appearance](src/football_vision/tracking/precision_v44.py) plus [kit and position evidence](experiments/v46/filter46.py) to identify duplicate crops, officials and potential goalkeepers.
 5. **Audit each change.** Compare per-frame assignments and track links against the baseline. A lower switch count can hide a lost detection.
 
-## What happened on a new broadcast?
+## Latest results on seven matches
+
+The [v56 crossing study](benchmarks/tracking-v56.md) covers 6,400 frames from 11 broadcast excerpts. The [new tracker](src/football_vision/tracking/detector_first.py) starts from fine-tuned RF-DETR Large detections. The [offline repair stage](src/football_vision/tracking/crossing_sequence.py) follows movement and appearance through crossings.
+
+| Development run | Precision | Recall | ID switches | Identity conflicts |
+| --- | ---: | ---: | ---: | ---: |
+| v54 reference | 96.04% | 94.73% | 325 | 100 |
+| v55 verified | 98.04% | 96.00% | 252 | 50 |
+| v56 crossing repair | 98.04% | 96.00% | 234 | 34 |
+
+Six fixtures reached 95% precision. SoccerNet 033 reached 90.48%. The repair removed 16 of the 43 conflicts introduced since v54 and left 27 unresolved. The same excerpts informed the decision rules. [See the per-excerpt results](benchmarks/tracking-v56.csv).
+
+## Earlier held-out evaluation
 
 | Evaluation | Precision | Recall | ID switches |
 | --- | ---: | ---: | ---: |
