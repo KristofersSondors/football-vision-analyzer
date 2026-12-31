@@ -16,7 +16,7 @@ python scripts/check_tracking.py
 
 The [demo](examples/identity_demo.py) feeds synthetic observations into the [actual repair algorithm](src/football_vision/tracking/temporary_identity.py). It runs twice. With matching visual features, the tracker restores ID 9. With different features at the same position, it keeps ID 42. The boxes stay fixed in both runs. No GPU, footage or weights are needed.
 
-The [tracking checks](scripts/check_tracking.py) run the demo, 39 CPU tests and the benchmark summary. These passed locally in a clean Python 3.12 environment. The initial [hosted workflow](.github/workflows/tracking.yml) was blocked before a runner started.
+The [tracking checks](scripts/check_tracking.py) run the demo, CPU tests and the benchmark summary. These passed locally in a clean Python 3.12 environment. The initial [hosted workflow](.github/workflows/tracking.yml) was blocked before a runner started.
 
 ## How the tracker works
 
@@ -26,7 +26,18 @@ The [tracking checks](scripts/check_tracking.py) run the demo, 39 CPU tests and 
 4. **Filter doubtful detections.** Use [box geometry and appearance](src/football_vision/tracking/precision_v44.py) plus [kit and position evidence](experiments/v46/filter46.py) to identify duplicate crops, officials and potential goalkeepers.
 5. **Audit each change.** Compare per-frame assignments and track links against the baseline. A lower switch count can hide a lost detection.
 
-## Latest results on seven matches
+## Latest results on ten matches
+
+The [v63 study](benchmarks/tracking-v63.md) covers 14 broadcast excerpts. The [offline repair stage](src/football_vision/tracking/return_repair.py) separates mixed identities at the frame edge, reconnects returning players and combines overlapping detections.
+
+| Development run | Precision | Recall | ID switches | Identity conflicts |
+| --- | ---: | ---: | ---: | ---: |
+| v62 | 98.343% | 95.637% | 65 | 39 |
+| v63 | 98.354% | 95.637% | 57 | 37 |
+
+SoccerNet 147 accounted for six fewer switches and SoccerNet 052 for two. No excerpt lost precision or recall. All ten matches informed development. An independent eleventh match is still needed to evaluate generalization. [Per-stage results](benchmarks/tracking-v63.csv)
+
+## Earlier results on seven matches
 
 The [v56 crossing study](benchmarks/tracking-v56.md) covers 6,400 frames from 11 broadcast excerpts. The [new tracker](src/football_vision/tracking/detector_first.py) starts from fine-tuned RF-DETR Large detections. The [offline repair stage](src/football_vision/tracking/crossing_sequence.py) follows movement and appearance through crossings.
 
